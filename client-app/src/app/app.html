@@ -1,0 +1,47 @@
+  <!-- <div class="container">
+    <h1 class="text-4xl font-bold">🌤️ {{ title }}</h1>
+    <h2>Weather Forecast (Server-Side is Rendered)</h2>
+
+    @if (loading) {
+      <div class="loading">
+        Loading data
+      </div>
+    } @else{
+      <div class="error">
+        {{ error }}
+      </div>
+    }
+
+    @if (weatherData && !loading) {
+      <div class="weather-grid">
+        @for (weather of weatherData; track weather.date) {
+          <div class="weather-card">
+            <h3>{{ weather.date }}</h3>
+            <p class="temp">
+              {{ weather.temperatureC }}°C / {{ weather.temperatureF }}°F
+            </p>
+            <p class="summary">{{ weather.summary }}</p>
+          </div>
+        }
+      </div>
+    } -->
+
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <a routerLink="/" class="logo">My SSR App</a>
+        <ul class="nav-links">
+          <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+          <li><a routerLink="/chat" routerLinkActive="active">💬 Chat</a></li>
+          <li><a routerLink="/notification" routerLinkActive="active">🔔 Notifications</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 My SSR App with SignalR. Built with .NET 10 + Angular</p>
+    </footer>

@@ -1,0 +1,152 @@
+.notifications-container {
+    max-width: 800px;
+    margin: 2rem auto;
+  }
+
+  .notifications-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .notifications-header h2 {
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .test-btn, .clear-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .test-btn {
+    background: white;
+    color: #667eea;
+  }
+
+  .test-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  .clear-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .clear-btn:hover {
+    background: rgba(255,255ContinueJan 7,255,0.3);
+}
+.notifications-list {
+background: white;
+border-radius: 0 0 12px 12px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+min-height: 300px;
+max-height: 600px;
+overflow-y: auto;
+}
+
+.empty-state {
+padding: 4rem 2rem;
+text-align: center;
+color: #999;
+}
+
+.empty-state p:first-child {
+font-size: 2rem;
+margin-bottom: 0.5rem;
+}
+
+.hint {
+font-size: 0.9rem;
+}
+
+.notification {
+display: flex;
+align-items: start;
+padding: 1.25rem;
+border-bottom: 1px solid #f0f0f0;
+transition: all 0.3s;
+animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+to {
+  opacity: 1;
+  transform: translateX(0);
+}
+}
+
+.notification:hover {
+background: #f9f9f9;
+}
+
+.notification-icon {
+font-size: 1.5rem;
+margin-right: 1rem;
+flex-shrink: 0;
+}
+
+.notification-content {
+flex: 1;
+}
+
+.notification-message {
+margin: 0 0 0.25rem 0;
+font-weight: 500;
+color: #2c3e50;
+}
+
+.notification-time {
+margin: 0;
+font-size: 0.85rem;
+color: #7f8c8d;
+}
+
+.close-btn {
+background: none;
+border: none;
+font-size: 1.5rem;
+color: #999;
+cursor: pointer;
+padding: 0;
+width: 30px;
+height: 30px;
+flex-shrink: 0;
+}
+
+.close-btn:hover {
+color: #666;
+}
+
+.notification-info {
+border-left: 4px solid #2196F3;
+}
+
+.notification-success {
+border-left: 4px solid #4CAF50;
+}
+
+.notification-warning {
+border-left: 4px solid #FF9800;
+}
+
+.notification-error {
+border-left: 4px solid #F44336;
+}

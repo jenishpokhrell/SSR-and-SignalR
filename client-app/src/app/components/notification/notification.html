@@ -1,0 +1,46 @@
+<div class="notifications-container">
+  <div class="notifications-header">
+    <h2>🔔 Live Notifications</h2>
+    <div class="actions">
+      <button (click)="sendTestNotification()" class="test-btn">
+        Send Test Notification
+      </button>
+
+      @if (notifications.length > 0) {
+        <button (click)="clearNotifications()" class="clear-btn">
+          Clear All
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="notifications-list">
+
+    @if (notifications.length === 0) {
+      <div class="empty-state">
+        <p>📭 No notifications yet</p>
+        <p class="hint">Click "Send Test Notification" to try it out</p>
+      </div>
+    }
+
+    @for (notification of notifications; track notification) {
+      <div
+        class="notification"
+        [class.notification-info]="notification.type === 'info'"
+        [class.notification-success]="notification.type === 'success'"
+        [class.notification-warning]="notification.type === 'warning'"
+        [class.notification-error]="notification.type === 'error'"
+        [@slideIn]
+      >
+        <div class="notification-icon">
+          {{ getIcon(notification.type) }}
+        </div>
+        <div class="notification-content">
+          <p class="notification-message">{{ notification.message }}</p>
+          <p class="notification-time">{{ notification.timeStamp | date:'medium' }}</p>
+        </div>
+        <button class="close-btn" (click)="removeNotification($index)">×</button>
+      </div>
+    }
+  </div>
+</div>

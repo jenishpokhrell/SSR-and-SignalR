@@ -1,0 +1,6 @@
+@MySSRApp_HostAddress = http://localhost:5012
+
+GET {{MySSRApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

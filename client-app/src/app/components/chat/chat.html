@@ -1,0 +1,93 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h2>💬 Real-Time Chat</h2>
+    <div class="connection-status" [class.connected]="isConnected">
+      {{ isConnected ? '🟢 Connected' : '🔴 Disconnected' }}
+    </div>
+  </div>
+
+  <!-- Join Chat Form -->
+  @if (!username) {
+    <div class="join-form">
+      <h3>Join the Chat</h3>
+      <input
+        type="text"
+        [(ngModel)]="usernameInput"
+        placeholder="Enter your username"
+        (keyup.enter)="joinChat()"
+      />
+      <button (click)="joinChat()" [disabled]="!usernameInput">
+        Join
+      </button>
+    </div>
+  }
+
+  <!-- Chat Interface -->
+  @if (username) {
+    <div class="chat-interface">
+      <!-- Online Users -->
+      <div class="sidebar">
+        <h3>Online Users ({{ onlineUsers.length }})</h3>
+        <ul class="user-list">
+          @for (user of onlineUsers; track user) {
+            <li [class.current-user]="user === username">
+              {{ user }}
+              @if (user === username) {
+                <span>(You)</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="messages-container">
+        <div class="messages" #messagesContainer>
+          @for (msg of messages; track msg) {
+            <div
+              class="message"
+              [class.own-message]="msg.username === username"
+            >
+              <div class="message-header">
+                <strong>{{ msg.username }}</strong>
+                <span class="timestamp">
+                  {{ msg.timeStamp | date : 'short' }}
+                </span>
+              </div>
+              <div class="message-body">{{ msg.message }}</div>
+            </div>
+          }
+
+          <!-- <div>
+            {{joinedUser}} has joined
+          </div> -->
+
+
+          <!-- Typing Indicator -->
+          @if (typingUsers.length > 0) {
+            <div class="typing-indicator">
+              {{ getTypingText() }}
+            </div>
+          }
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input">
+          <input
+            type="text"
+            [(ngModel)]="messageInput"
+            placeholder="Type a message..."
+            (keyup.enter)="sendMessage()"
+            (input)="onTyping()"
+          />
+          <button
+            (click)="sendMessage()"
+            [disabled]="!messageInput.trim()"
+          >
+            Send
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
